@@ -5,6 +5,7 @@ import { FILL_STYLES, PALETTE_NAMES } from "./palettes.ts";
 import { storyboardSchema, VIDEO_HEIGHT, VIDEO_WIDTH, type Storyboard } from "./schema.ts";
 import { findProblems } from "./validate.ts";
 import { cacheKey, type CacheStore } from "./cache.ts";
+import { research, researchPrompt } from "./research.ts";
 
 const SCHEMA_JSON = JSON.stringify(z.toJSONSchema(storyboardSchema));
 
@@ -41,6 +42,7 @@ Rules:
 - Diagram edges must reference node ids that exist in the same scene.
 - Code highlight line numbers are 1-indexed and must fall inside the code you wrote.
 - Code scenes may set "steps" to later revisions of the same snippet. The view morphs from "code" through each step, so keep unchanged lines byte-identical and change a few lines at a time. Use it to build a snippet up, not to show unrelated files.
+- When researched sources are supplied with the topic, ground every figure, date and claim in them and prefer their numbers over your own recollection. Never invent a statistic.
 - Open with a title scene and close by landing the practical takeaway.
 
 Length and structure:
@@ -59,9 +61,10 @@ export async function generateStoryboard(
   cache?: CacheStore,
   targetMinutes = 3,
 ): Promise<Storyboard> {
-  const prompt = `Topic: ${topic}\nAudience: ${audience}`;
+  const grounding = await research(topic, cache);
+  const prompt = `Topic: ${topic}\nAudience: ${audience}${researchPrompt(grounding)}`;
   const system = systemPrompt(targetMinutes);
-  const key = cacheKey({ topic, audience, prompt: system });
+  const key = cacheKey({ topic, audience, prompt: system, grounded: grounding !== null });
 
   const cached = await cache?.get<Storyboard>("storyboards", key);
   if (cached) {
