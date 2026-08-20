@@ -3,7 +3,7 @@ import { FPS, type TimedStoryboard } from "@repo/storyboard/schema";
 export const sampleStoryboard: TimedStoryboard = {
   title: "Every scene type",
   audience: "developer working on this repo",
-  design: { palette: "notebook", fillStyle: "hachure", sketchiness: "natural" },
+  design: { palette: "notebook", mode: "light", fillStyle: "hachure", sketchiness: "natural" },
   runId: "sample",
   fps: FPS,
   scenes: [

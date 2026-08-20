@@ -44,7 +44,8 @@ export {
   withRetry,
   withTimeout,
 } from "./resilience.ts";
-export { generateStoryboard } from "./generate.ts";
+export { generateStoryboard, systemPrompt } from "./generate.ts";
+export { research, researchPrompt, type Research, type Source } from "./research.ts";
 export { narrate, runDirectory, DEFAULT_VOICE } from "./narrate.ts";
 export { findProblems } from "./validate.ts";
 export {

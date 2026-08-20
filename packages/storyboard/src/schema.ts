@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { FILL_STYLES, PALETTE_NAMES, SKETCHINESS } from "./palettes.ts";
+import { FILL_STYLES, MODES, PALETTE_NAMES, SKETCHINESS } from "./palettes.ts";
 
 export const VIDEO_WIDTH = 1920;
 export const VIDEO_HEIGHT = 1080;
@@ -129,6 +129,13 @@ export const visualSchema = z.discriminatedUnion("type", [
     type: z.literal("code"),
     language: z.string(),
     code: z.string(),
+    steps: z
+      .array(z.string())
+      .max(4)
+      .optional()
+      .describe(
+        "later revisions of the same snippet; the view morphs from `code` through each step, so keep unchanged lines identical",
+      ),
     highlights: z
       .array(
         z.object({
@@ -200,19 +207,23 @@ export const sceneSchema = z.object({
 
 export const designSchema = z.object({
   palette: z
-    .enum(PALETTE_NAMES as [string, ...string[]])
+    .enum(PALETTE_NAMES)
     .describe("pick the palette whose mood matches the topic, not always the same one"),
   fillStyle: z
     .enum(FILL_STYLES)
     .describe("how filled shapes are shaded; vary this between videos"),
   sketchiness: z.enum(SKETCHINESS).describe("how loose the hand-drawn lines are"),
+  mode: z
+    .enum(MODES)
+    .default("light")
+    .describe("light for explainers and tutorials, dark for launches, security, and infra"),
 });
 
 export const storyboardSchema = z.object({
   title: z.string(),
   design: designSchema,
   audience: z.string().describe("who this is pitched at, e.g. 'second-year CS student'"),
-  scenes: z.array(sceneSchema).min(1).max(12),
+  scenes: z.array(sceneSchema).min(1).max(40),
 });
 
 export type WordTiming = {
@@ -239,9 +250,13 @@ export type Scene = z.infer<typeof sceneSchema>;
 export type Storyboard = z.infer<typeof storyboardSchema>;
 
 export {
+  MODES,
   PALETTES,
+  PALETTE_NAMES,
   ROUGHNESS,
+  contrastRatio,
   paletteFor,
+  type Mode,
   type Palette,
   type FillStyle,
   type Sketchiness,

@@ -52,3 +52,5 @@ apps/web/public/generated
 
 # Visual + storyboard cache
 .tungstenflow-cache
+
+.serena/

@@ -1,5 +1,16 @@
 export type Box = { x: number; y: number; width: number; height: number };
 
+export function pointsBox(points: { x: number; y: number }[], pad = 0): Box[] {
+  if (points.length === 0) return [];
+
+  const minX = Math.min(...points.map((p) => p.x)) - pad;
+  const minY = Math.min(...points.map((p) => p.y)) - pad;
+  const maxX = Math.max(...points.map((p) => p.x)) + pad;
+  const maxY = Math.max(...points.map((p) => p.y)) + pad;
+
+  return [{ x: minX, y: minY, width: maxX - minX, height: maxY - minY }];
+}
+
 export function unionBox(boxes: Box[]): Box {
   if (boxes.length === 0) return { x: 0, y: 0, width: 1, height: 1 };
 
