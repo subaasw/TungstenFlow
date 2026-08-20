@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fdfaf3;
+  --ink: #1f2933;
+  --muted: #6b7280;
+  --accent: #e8590c;
+  --line: #e3dcd0;
+  --paper: #ffffff;
+  --danger: #c92a2a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c;
+    --ink: #f1f3f5;
+    --muted: #9aa3ad;
+    --accent: #ff922b;
+    --line: #2b2f36;
+    --paper: #1e2126;
+    --danger: #ff6b6b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 72px 24px 120px;
+}
+
+.masthead h1 {
+  font-size: 44px;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.masthead p {
+  margin: 0 0 40px;
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 60ch;
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.field > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.field input,
+.field select {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px 15px;
+  width: 100%;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.field.narrow {
+  flex: 0 1 260px;
+}
+
+.composer > button[type="submit"] {
+  font: inherit;
+  font-weight: 650;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 20px;
+  cursor: pointer;
+}
+
+.composer > button[type="submit"]:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 14px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  padding: 7px 13px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.chip:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.panel {
+  margin-top: 26px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.stages {
+  list-style: none;
+  display: flex;
+  gap: 26px;
+  margin: 0 0 18px;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.stages li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.stages li.active {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.stages li.complete {
+  color: var(--ink);
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+}
+
+.stages li.active .dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  animation: pulse 1.3s ease-in-out infinite;
+}
+
+.stages li.complete .dot {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.detail {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+.bar {
+  height: 8px;
+  background: var(--bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.fill.indeterminate {
+  width: 35%;
+  animation: slide 1.4s ease-in-out infinite;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+
+.result h2 {
+  margin: 0 0 4px;
+  font-size: 26px;
+}
+
+.player {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 18px;
+  background: #000;
+  display: block;
+}
+
+.download {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.download:hover {
+  text-decoration: underline;
+}
+
+.error {
+  border-color: var(--danger);
+}
+
+.error strong {
+  color: var(--danger);
+}
+
+.error p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

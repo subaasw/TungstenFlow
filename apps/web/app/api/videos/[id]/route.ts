@@ -1,0 +1,15 @@
+import { NextResponse } from "next/server";
+import { getJob } from "../../../../lib/jobs";
+
+export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+  const { id } = await context.params;
+  const job = getJob(id);
+
+  if (!job) {
+    return NextResponse.json({ error: "No such job." }, { status: 404 });
+  }
+
+  return NextResponse.json(job, {
+    headers: { "Cache-Control": "no-store" },
+  });
+}
