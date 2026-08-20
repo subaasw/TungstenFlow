@@ -1,0 +1,18 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  canvas: true
+  esbuild: true
+  unrs-resolver: true
+  sharp: true
+  # Its only install script is `preinstall: npx only-allow pnpm`, a guard for the
+  # author's own repo. Nothing to compile — the deps are pure JS — so skip it.
+  msedge-tts: false
+
+onlyBuiltDependencies:
+  - canvas
+  - esbuild
+  - unrs-resolver
+  - sharp
