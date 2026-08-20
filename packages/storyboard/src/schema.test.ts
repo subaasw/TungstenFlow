@@ -55,7 +55,7 @@ test("rejects a bullets item with an invalid emphasis", () => {
 });
 
 test("rejects a storyboard with no scenes", () => {
-  const result = storyboardSchema.safeParse({ title: "t", audience: "a", design: { palette: "notebook", fillStyle: "solid", sketchiness: "natural" }, scenes: [] });
+  const result = storyboardSchema.safeParse({ title: "t", audience: "a", design: { palette: "notebook", mode: "light", fillStyle: "solid", sketchiness: "natural" }, scenes: [] });
   assert.equal(result.success, false);
 });
 
@@ -63,7 +63,7 @@ test("accepts a minimal well-formed storyboard", () => {
   const result = storyboardSchema.safeParse({
     title: "Hash tables",
     audience: "second-year CS student",
-    design: { palette: "notebook", fillStyle: "solid", sketchiness: "natural" },
+    design: { palette: "notebook", mode: "light", fillStyle: "solid", sketchiness: "natural" },
     scenes: [
       { id: "intro", narration: "Hash tables map keys to buckets.", visual: { type: "title", heading: "Hash tables" } },
     ],

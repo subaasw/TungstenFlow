@@ -7,7 +7,7 @@ function board(scenes: Scene[]): Storyboard {
   return {
     title: "t",
     audience: "a",
-    design: { palette: "notebook", fillStyle: "solid", sketchiness: "natural" },
+    design: { palette: "notebook", mode: "light", fillStyle: "solid", sketchiness: "natural" },
     scenes,
   };
 }

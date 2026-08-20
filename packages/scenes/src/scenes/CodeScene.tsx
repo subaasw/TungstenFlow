@@ -17,10 +17,16 @@ import { useReveal } from "./useReveal";
 type Props = Extract<Visual, { type: "code" }> & { captions: WordTiming[] };
 
 const LINE_HEIGHT = 52;
+const BASE_FONT = 36;
+
+function stripBackground(html: string): string {
+  return html.replace(/background-color:\s*#[0-9a-fA-F]{3,8};?/g, "");
+}
 const LEFT = 200;
 
 export const CodeScene: React.FC<Props> = ({ code, language, highlights, captions }) => {
   const theme = useTheme();
+  const shikiTheme = theme.mode === "dark" ? "github-dark" : "github-light";
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const generator = useRoughGenerator();
@@ -30,24 +36,33 @@ export const CodeScene: React.FC<Props> = ({ code, language, highlights, caption
   const [html, setHtml] = useState<string | null>(null);
 
   useEffect(() => {
-    codeToHtml(code, { lang: language, theme: "github-light" })
+    codeToHtml(code, { lang: language, theme: shikiTheme })
       .then((result) => {
-        setHtml(result);
+        setHtml(stripBackground(result));
         continueRender(handle);
       })
       .catch((error: unknown) => {
-        codeToHtml(code, { lang: "text", theme: "github-light" })
+        codeToHtml(code, { lang: "text", theme: shikiTheme })
           .then((result) => {
-            setHtml(result);
+            setHtml(stripBackground(result));
             continueRender(handle);
           })
           .catch(() => cancelRender(error));
       });
-  }, [code, language, handle]);
+  }, [code, language, handle, shikiTheme]);
 
-  const lineCount = code.split("\n").length;
+  const lines = code.split("\n");
+  const lineCount = lines.length;
   const boxWidth = Math.min(width - LEFT * 2, 1400);
-  const top = Math.max(90, (height - lineCount * LINE_HEIGHT) / 2);
+
+  const longest = lines.reduce((max, line) => Math.max(max, line.length), 0);
+  const shrinkV = Math.min(1, (height - 180) / (lineCount * LINE_HEIGHT));
+  const shrinkH = Math.min(1, boxWidth / Math.max(1, longest * BASE_FONT * 0.6));
+  const shrink = Math.max(0.42, Math.min(shrinkV, shrinkH));
+
+  const fontSize = BASE_FONT * shrink;
+  const lineHeight = LINE_HEIGHT * shrink;
+  const top = Math.max(72, (height - lineCount * lineHeight) / 2);
 
   return (
     <AbsoluteFill style={{ backgroundColor: theme.background, fontFamily: theme.monoFamily }}>
@@ -57,8 +72,8 @@ export const CodeScene: React.FC<Props> = ({ code, language, highlights, caption
           left: LEFT,
           top,
           width: boxWidth,
-          fontSize: 36,
-          lineHeight: `${LINE_HEIGHT}px`,
+          fontSize,
+          lineHeight: `${lineHeight}px`,
           opacity: interpolate(frame, [0, fps * 0.4], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -76,8 +91,8 @@ export const CodeScene: React.FC<Props> = ({ code, language, highlights, caption
           const progress = reveal.progress(i);
           if (progress === 0) return null;
 
-          const y = top + (highlight.fromLine - 1) * LINE_HEIGHT - 8;
-          const boxHeight = (highlight.toLine - highlight.fromLine + 1) * LINE_HEIGHT + 12;
+          const y = top + (highlight.fromLine - 1) * lineHeight - 8;
+          const boxHeight = (highlight.toLine - highlight.fromLine + 1) * lineHeight + 12;
 
           const box = generator.rectangle(LEFT - 24, y, boxWidth + 48, boxHeight, {
             ...HAND_DRAWN,

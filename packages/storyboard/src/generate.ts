@@ -17,6 +17,7 @@ Design:
 - Palettes: ${PALETTE_NAMES.join(", ")}. Security and infrastructure suit blueprint, slate or charcoal; nature and growth suit forest; energy and urgency suit sunset; data and precision suit mono or ocean.
 - fillStyle options: ${FILL_STYLES.join(", ")}. hachure and cross-hatch read as pencil shading, dots as stipple, solid as flat colour.
 - sketchiness: tight for precise technical topics, loose for playful or conceptual ones.
+- mode: "light" or "dark". Every palette works in both. Pick "dark" for security, infrastructure, incidents, performance and launch topics; "light" for tutorials, explainers and beginner material.
 
 Rules:
 - Every scene's narration is what a narrator says aloud. Write it to be spoken: plain sentences, no markdown, no bullet characters, no stage directions.
