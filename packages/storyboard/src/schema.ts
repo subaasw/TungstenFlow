@@ -129,6 +129,13 @@ export const visualSchema = z.discriminatedUnion("type", [
     type: z.literal("code"),
     language: z.string(),
     code: z.string(),
+    steps: z
+      .array(z.string())
+      .max(4)
+      .optional()
+      .describe(
+        "later revisions of the same snippet; the view morphs from `code` through each step, so keep unchanged lines identical",
+      ),
     highlights: z
       .array(
         z.object({
@@ -216,7 +223,7 @@ export const storyboardSchema = z.object({
   title: z.string(),
   design: designSchema,
   audience: z.string().describe("who this is pitched at, e.g. 'second-year CS student'"),
-  scenes: z.array(sceneSchema).min(1).max(12),
+  scenes: z.array(sceneSchema).min(1).max(40),
 });
 
 export type WordTiming = {
